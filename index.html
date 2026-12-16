@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrapped CS 2026</title>
+<meta name="claude:search" content="Resumen anual del equipo de Customer Success (Onboarding y Engagement) en formato de historias, como un Wrapped de fin de año. Se avanza tocando o con las flechas y se elige entre el resumen general del equipo y uno por ejecutivo, cada uno con un título divertido. Tarjetas de colores planos con un número grande por historia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e12;--ink:#f5f3ee;--mut:#a7a5a0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(16px,3vw)}
+header h1{font:900 22px/1.05 Archivo,Inter,sans-serif;margin:0}
+header h1 span{color:var(--mut);font-weight:500}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #3a3a44;background:#1b1b22;color:var(--ink);max-width:100%}
+select:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px 12px;min-height:0}
+.nav{width:48px;height:48px;border-radius:50%;border:0;background:#24242c;color:var(--ink);font:800 22px Archivo,sans-serif;cursor:pointer;flex:none}
+.nav:hover{background:#33333d}
+#card{position:relative;container-type:inline-size;width:min(430px,100%,calc((100dvh - 84px)*9/16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--c-bg);color:var(--c-ink);user-select:none;transition:background .35s;flex:none}
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--c-ink) 28%,transparent);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--c-ink)}
+.bars i.done b{width:100%}
+.tap{position:absolute;top:0;bottom:0;z-index:2;cursor:pointer}
+.tap.l{left:0;width:35%}.tap.r{right:0;width:65%}
+.st{position:absolute;inset:0;padding:11cqw 7cqw 6cqw;display:flex;flex-direction:column;overflow:hidden}
+.st>*{position:relative;z-index:1}
+.k{font:800 5cqw/1.2 Archivo,sans-serif;margin:0 0 2cqw;opacity:.9}
+.g{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.h{font:900 27cqw/.88 Archivo,sans-serif;letter-spacing:-.04em;margin:0;white-space:nowrap}
+.h.s{font-size:19cqw}.h.xs{font-size:14cqw}
+.m{font:900 11cqw/1 Archivo,sans-serif;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+.t{font:600 5.6cqw/1.3 Inter,sans-serif;margin:4cqw 0 0}
+.x{font:600 4.6cqw/1.3 Inter,sans-serif;margin:6cqw 0 0;padding:3cqw 4cqw;border-radius:3cqw;background:color-mix(in srgb,var(--c-ink) 12%,transparent);align-self:flex-start}
+.src{font:400 3.3cqw/1.3 Inter,sans-serif;opacity:.75;margin:0}
+.shape{position:absolute;border-radius:50%;background:var(--c-acc);z-index:0;pointer-events:none}
+.cols{display:flex;align-items:flex-end;gap:2.2cqw;height:42cqw;margin-top:6cqw}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:1.5cqw}
+.cols i{width:100%;background:var(--c-ink);border-radius:2cqw 2cqw 0 0;opacity:.85}
+.cols i.hi{background:var(--c-acc);opacity:1}
+.cols b{font:900 4.6cqw/1 Archivo,sans-serif}
+.cols span{font:600 3.6cqw/1 Inter,sans-serif;opacity:.85}
+.top{list-style:none;margin:2cqw 0 0;padding:0;display:flex;flex-direction:column;gap:2.4cqw;counter-reset:r}
+.top li{display:grid;grid-template-columns:6cqw minmax(0,1fr) auto;gap:0 2cqw;align-items:baseline;font:600 4cqw/1.15 Inter,sans-serif;counter-increment:r}
+.top li::before{content:counter(r);font:900 4cqw Archivo,sans-serif;opacity:.7}
+.top li b{font:900 4cqw Archivo,sans-serif}
+.top li i{grid-column:2/4;height:1.4cqw;border-radius:1cqw;background:var(--c-ink);opacity:.85;margin-top:1cqw}
+.top li:first-child i{background:var(--c-acc);opacity:1}
+.big3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4cqw}
+.big3 li{font:900 9cqw/1 Archivo,sans-serif;letter-spacing:-.02em}
+.big3 li span{display:block;font:800 4.5cqw/1 Archivo,sans-serif;opacity:.7;margin-bottom:1cqw}
+.rk{list-style:none;margin:2cqw 0 0;padding:0;display:flex;flex-direction:column;gap:2.2cqw}
+.rk li.chip{display:grid;grid-template-columns:10cqw 1fr;align-items:center;gap:0 2.5cqw;padding:2.2cqw 3.5cqw;border-radius:4cqw;border:0;background:var(--b);color:var(--f);transform:rotate(var(--r));box-shadow:0 1.2cqw 0 rgba(0,0,0,.25)}
+.rk li.chip em{grid-row:1/3;font:normal 8cqw/1 sans-serif;text-align:center}
+.rk li.chip b{font-size:5.4cqw}
+.rk li.chip span{font-size:3.8cqw;opacity:.9}
+.waf{display:grid;grid-template-columns:repeat(10,1fr);gap:1cqw;margin-top:4cqw;width:58cqw}
+.waf i{aspect-ratio:1;border-radius:1.2cqw;background:var(--q)}
+.leg{list-style:none;margin:3cqw 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw 3cqw}
+.leg li{display:flex;align-items:center;gap:2cqw;font:600 3.8cqw/1.2 Inter,sans-serif}
+.leg li i{flex:none;width:4cqw;height:4cqw;border-radius:1cqw;background:var(--q)}
+.leg li b{font:900 4.6cqw Archivo,sans-serif}
+.rk li{border-bottom:1px solid color-mix(in srgb,var(--c-ink) 25%,transparent);padding-bottom:2.4cqw}
+.rk li b{display:block;font:900 6cqw/1.05 Archivo,sans-serif}
+.rk li span{font:600 4cqw/1.2 Inter,sans-serif;opacity:.85}
+.ppl{display:grid;grid-template-columns:repeat(5,1fr);gap:3cqw 2cqw;margin:6cqw 0 2cqw}
+.ppl span{position:relative;display:block;aspect-ratio:3/5}
+.ppl svg{position:absolute;inset:0;width:100%;height:100%}
+.ppl svg.o{fill:currentColor;opacity:.25}
+.ppl em{position:absolute;inset:0;overflow:hidden;display:block}
+.ppl em svg{width:calc(100% / var(--w));fill:var(--c-acc)}
+.note{max-width:900px;margin:0 auto;padding:0 max(16px,3vw) 14px;color:var(--mut);font-size:13px}
+@media(max-width:560px){.nav{display:none}main{padding:0 8px 8px}header h1{font-size:19px}.note{display:none}}
+@media(prefers-reduced-motion:reduce){#card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Wrapped CS <span>2026</span></h1>
+  <select id="who" aria-label="Elegí un Wrapped"></select>
+</header>
+<main>
+  <button class="nav" id="prev" aria-label="Historia anterior">‹</button>
+  <div id="card" role="region" aria-live="polite">
+    <div class="bars" id="bars"></div>
+    <div id="story"></div>
+    <div class="tap l" id="tl" aria-hidden="true"></div>
+    <div class="tap r" id="tr" aria-hidden="true"></div>
+  </div>
+  <button class="nav" id="next" aria-label="Historia siguiente">›</button>
+</main>
+
+<script>
+{
+const MES=['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fmt=n=>Math.round(n).toLocaleString('es-AR');
+const f1=n=>n.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2=n=>n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=[['#ff3d7f','#14080d','#ffd23f'],['#2b3cff','#f5f3ee','#ff8a00'],['#ffd23f','#151208','#ff3d7f'],['#ff8a00','#160c02','#2b3cff'],['#c8f550','#10140a','#2b3cff'],['#f5f3ee','#121212','#ff3d7f'],['#111118','#f5f3ee','#ff3d7f'],['#b9a8ff','#120f1c','#ffd23f']];
+const MIN=5;// minutos de gestión por conversación (definido por Gabi)
+const dias=c=>c*MIN/60/24;
+const TICKET=35;// USD por cuenta y mes, solo plan y módulos (SaaS), carteras de Engagement AR, ene-nov 2026; estimado
+const usd=v=>v>=1e6?'US$ '+(v/1e6).toLocaleString('es-AR',{maximumFractionDigits:2})+' M':'US$ '+fmt(v/1e3)+' mil';
+
+const T={convs:19456,cuentas:3158,csat:4.29,five:1687,frt:27.8,ph:11,pd:3,
+ meses:{4:1686,5:1734,6:2000,7:2607,8:2685,9:2648,10:2249,11:2453,12:1344},
+ temas:[['Facturación electrónica',1518],['Pedidos de baja',1004],['Carga de menú, productos y stock',961],['Negociar precio o promos',919],['Tu Delivery y tienda online',843],['Fudo Pagos',777],['Pago del abono',623],['Cambiar de plan o sumar módulos',532],['Arqueo de caja',421],['Capacitaciones',386]],
+ actM:[33,38,40,49,34,53,39,38,16,17,18],dia:105,mes:2258,activas:14464,actN:[1543,1255,2038,1527],vidaEne:23.1,vidaDic:25.9};
+
+// n,team,convs,months,csat,rated,five,frt,peakHour,peakDow,recDay,recN,cliente,clienteN
+const R=[
+["Brizeth Avalos","Engagement",5469,11,4.18,846,497,28.6,11,3,"2026-05-05",106,"Enchulados",8],
+["Exequiel Galarza","Engagement",5270,11,4.41,952,620,20.6,11,3,"2026-05-07",91,"Picnic Bariloche",9],
+["Luis González","Onboarding y Engagement",2815,10,4.23,410,260,28.5,10,4,"2026-10-06",55,"La Herencia Pizzeria & Bodegón",12],
+["Florencia Fanego","Onboarding",1974,10,4.17,284,165,34.2,11,1,"2026-04-24",35,"akari sushi bar",6],
+["Camila Mettica","Onboarding",1102,7,4.54,89,57,41.5,11,1,"2026-08-31",36,"Angelato Heladeria",4],
+["Lucas Paramidani","Onboarding",526,4,4.3,40,23,25.1,11,1,"2026-09-25",20,"Soupe a Loignon",4],
+["Camila Ferretti","Onboarding",189,4,4.58,26,18,49.3,10,5,"2026-11-20",19,"Rodriguez Cerveceria",4]];
+const TOP3={"Brizeth Avalos":['Facturación electrónica','Pedidos de baja','Tu Delivery y tienda online'],"Exequiel Galarza":['Facturación electrónica','Pedidos de baja','Negociar precio o promos'],"Luis González":['Facturación electrónica','Carga de menú, productos y stock','Pedidos de baja'],"Florencia Fanego":['Fudo Pagos','Facturación electrónica','Carga de menú, productos y stock'],"Camila Mettica":['Facturación electrónica','Fudo Pagos','Carga de menú, productos y stock'],"Lucas Paramidani":['Facturación electrónica','Carga de menú, productos y stock','Fudo Pagos'],"Camila Ferretti":['Facturación electrónica','Fudo Pagos','Carga de menú, productos y stock']};
+const FIELES=[['La Herencia Pizzeria & Bodegón',11],['Picnic Bariloche',9],['Enchulados',9],['KETOFIA',8],['Panchos',8]];
+// clientes según cuántas conversaciones abrieron en el año: [rango, clientes, %]
+const FREQ=[['1 o 2 veces',2492,90.5],['3 a 5 veces',244,8.9],['6 a 10 veces',16,0.6],['Más de 10',1,0.04]];
+const FIEL={"Brizeth Avalos":[['Enchulados',8],['Sunset Bar VGB',5],['Estación Palero',5],['Alfra cerveza artesanal',5],['Nacibera',4]],
+"Exequiel Galarza":[['Picnic Bariloche',9],['Radici',6],['Helados de Chacras',6],['Madri bar de tapas',6],['Casapueblo.empanadas',6]],
+"Luis González":[['La Herencia Pizzeria & Bodegón',10],['Origen cafe65',7],['KETOFIA',6],['LA PARRA RESTO',4],['Café piano piano',4]],
+"Florencia Fanego":[['akari sushi bar',6],['caffeinaba',5],['ca-fer',4],['Sanguchetos social club',4],['Fina tapiocas',4]],
+"Camila Mettica":[['Chule Café',4],['Angelato Heladeria',4],['Cultura Oqlta',3],['Mouly resto bar',3],['PANE',3]],
+"Lucas Paramidani":[['Balu bar',4],['Soupe a Loignon',4],['RondaTres',3],['Royal Café',3],['Kunstmann Bariloche',3]],
+"Camila Ferretti":[['Rodriguez Cerveceria',4],['Baires Food Gourmet',3],['GALO BRASA CLUB',2],['Primor',2],['Pando',2]]};
+const MAN='<svg viewBox="0 0 30 50"><circle cx="15" cy="8" r="7"/><path d="M4 22a11 11 0 0 1 22 0v14h-5v14h-12v-14h-5z"/></svg>';
+const people=pct=>`<div class="ppl">${Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,pct/10-i));return `<span>${MAN.replace('<svg','<svg class="o"')}${f>0?`<em style="width:${f*100}%;--w:${f}">${MAN}</em>`:''}</span>`}).join('')}</div>`;
+const decil=pct=>{const n=Math.floor(pct/10);return (pct%10>=0.5&&n<10?'Más de ':'')+n+' de cada 10';};
+const GOOD={"EQUIPO":85.4,"Lucas Paramidani":85.0,"Luis González":82.7,"Camila Ferretti":96.2,"Camila Mettica":95.5,"Brizeth Avalos":82.5,"Exequiel Galarza":89.1,"Florencia Fanego":81.3};
+const DIA_H={"Brizeth Avalos":29,"Exequiel Galarza":28,"Luis González":16,"Florencia Fanego":12,"Camila Mettica":8,"Lucas Paramidani":8,"Camila Ferretti":4};
+const ENG={
+"Brizeth Avalos":{act:4697,ini:[3343,3465,3629,3784,3838,3843,3963,4219,4385,4453,4554],baj:[77,91,125,149,144,119,118,134,130,137,122],ve:21.1,vd:22.6},
+"Exequiel Galarza":{act:4815,ini:[4162,4278,4330,4334,4255,4176,4117,4220,4401,4537,4641],baj:[54,58,69,97,86,86,63,64,64,101,96],ve:34.0,vd:37.2},
+"Luis González":{act:4650,ini:[3692,3671,3768,3914,3994,4040,4157,4361,4444,4380,4501],baj:[70,68,75,101,86,107,103,101,102,118,137],ve:13.0,vd:17.3}};
+// activadas en el año y mediana de días de activación por trimestre (null = menos de 20 activaciones en ese trimestre)
+// activadas en el año y mediana de días de activación por mes, enero a noviembre (null = menos de 5 activaciones ese mes)
+const ONB={
+"Florencia Fanego":{a:2163,q:[30,30,29,45,23,49,40,23,15,17,17]},
+"Luis González":{a:1892,q:[46,45,35,52,37,50,34,36,16,44,82]},
+"Camila Ferretti":{a:1151,q:[26,38,51,175,null,156,48,138,15,22,19]},
+"Camila Mettica":{a:799,q:[null,null,null,null,null,null,17,13,21,15,20]},
+"Lucas Paramidani":{a:365,q:[null,null,null,null,null,null,null,null,null,17,17]}};
+// cartera de Engagement de Gabriel Visco: suma solo en el general
+const GV={act:310,ini:[421,404,390,401,385,358,377,364,356,331,320],baj:[17,17,12,22,28,16,22,24,25,12,9]};
+const ALL=()=>[...Object.values(ENG),GV];
+const engStats=g=>{const si=g.ini.reduce((a,b)=>a+b),sb=g.baj.reduce((a,b)=>a+b);return {ret:(si-sb)/g.ini.length,pct:(1-sb/si)*100};};
+
+const AW={
+"Brizeth Avalos":['Máquina de conversaciones',e=>`Nadie abrió más charlas que vos.`],
+"Exequiel Galarza":['Escudo de la cartera',e=>`La retención más alta del equipo y clientes con ${f1(ENG[e.n].vd)} meses de antigüedad.`],
+"Luis González":['Agente doble',e=>`Onboarding y Engagement, al mismo tiempo.`],
+"Florencia Fanego":['Fábrica de activaciones',e=>`Nadie activó más cuentas.`],
+"Camila Mettica":['Líder en paciencia',e=>`Charlas sin apuro y clientes felices.`],
+"Lucas Paramidani":['Revelación del año',e=>`4 meses y ya activa en 17 días.`],
+"Camila Ferretti":['Le ganó al reloj',e=>`De 41 a 19 días de activación.`]};
+
+const E=R.map(([n,t,c,m,csat,rated,five,frt,ph,pd,rd,rn,cli,clin])=>({n,t,c,m,csat,rated,five,frt,ph,pd,rd,rn,cli,clin,aw:AW[n]}));
+const sh=(x,y,s)=>`<i class="shape" style="left:${x}%;top:${y}%;width:${s}cqw;height:${s}cqw"></i>`;
+const ML='EFMAMJJASON';
+const mbars=q=>{const st=q.findIndex(x=>x!=null),qq=q.slice(st),v=qq.filter(x=>x!=null),mx=Math.max(...v),last=qq.length-1,sm=qq.length>6;return `<div class="cols" style="gap:${sm?1.2:2.2}cqw">${qq.map((x,i)=>`<div>${x==null?'':`<b style="font-size:${sm?3.3:4.6}cqw">${fmt(x)}</b><i class="${i===last?'hi':''}" style="height:${x/mx*100}%"></i>`}<span>${ML[st+i]}</span></div>`).join('')}</div>`;};
+const CHIP=[['#ff3d7f','#14080d'],['#2b3cff','#f5f3ee'],['#ffd23f','#151208'],['#ff8a00','#160c02'],['#c8f550','#10140a'],['#b9a8ff','#120f1c'],['#f5f3ee','#121212']];
+const EMO={"Máquina de conversaciones":'💬',"Escudo de la cartera":'🛡️',"Agente doble":'🕵️',"Fábrica de activaciones":'🏭',"Líder en paciencia":'🧘',"Revelación del año":'🌟',"Le ganó al reloj":'⏱️'};
+const waffle=()=>{const cols=['var(--c-ink)','var(--c-acc)','#ff3d7f','#c8f550'];const n=[90,9,1,0];let sq=[];n.forEach((k,j)=>{for(let t=0;t<k;t++)sq.push(cols[j])});return `<div class="waf">${sq.map(c=>`<i style="--q:${c}"></i>`).join('')}</div><ul class="leg">${FREQ.map(([t,c,p],j)=>`<li><i style="--q:${cols[j]}"></i><span><b>${p<0.1?fmt(c)+(c===1?' cliente':' clientes'):f1(p).replace(/,0$/,'')+'%'}</b><br>${t}</span></li>`).join('')}</ul>`;};
+const card=(k,body,src)=>`<p class="k">${k}</p><div class="g">${body}</div>${src?`<p class="src">${src}</p>`:''}`;
+const GRACIAS=`${sh(-25,52,115)}<div class="g"><p class="h s">¡Gracias!</p><p class="t">Gracias por el esfuerzo y el compromiso de este año. Detrás de cada número está toda la dedicación que pusimos en el día a día.</p><p class="x">Este año fue de ustedes 💛</p></div><p class="src">Vamos por un 2027 todavía mejor, juntos.</p>`;
+
+function general(){
+ const ms=Object.entries(T.meses),mx=Math.max(...ms.map(x=>x[1])),bm=ms.find(x=>x[1]===mx)[0];
+ const st=ALL().map(engStats),ret=st.reduce((a,s)=>a+s.ret,0);
+ const si=ALL().reduce((a,g)=>a+g.ini.reduce((x,y)=>x+y),0),sb=ALL().reduce((a,g)=>a+g.baj.reduce((x,y)=>x+y),0);
+ const act=T.actN.reduce((a,b)=>a+b);
+ return [
+ `${sh(45,58,100)}<p class="k">Customer Success Argentina</p><div class="g"><p class="h">2026</p><p class="t">El año de Onboarding y Engagement, en historias.</p></div><p class="src">Tocá a la derecha para avanzar.</p>`,
+ card('Conversaciones',`<p class="h s">${fmt(T.convs)}</p><p class="t">charlas con ${fmt(T.cuentas)} cuentas distintas.</p><p class="x">${fmt(T.mes)} por mes: unas ${fmt(T.mes/5)} por ejecutivo</p>`,'Intercom. Promedio de abril a noviembre, repartido en un equipo promedio de 5 ejecutivos.'),
+ `${sh(-30,-18,80)}`+card('Tiempo con clientes',`<p class="h">${fmt(dias(T.convs))}</p><p class="t">días completos, de 24 horas seguidas, hablando con clientes.</p>`,`${MIN} minutos de gestión por conversación.`),
+ card('Mes a mes',`<p class="m">${cap(MES[bm])}, el mes más intenso</p><div class="cols">${ms.map(([m,v])=>`<div><i class="${m===bm?'hi':''}" style="height:${v/mx*100}%"></i><span>${MES[m][0].toUpperCase()}</span></div>`).join('')}</div>`,`${fmt(mx)} conversaciones en ${MES[bm]}. Las bandejas arrancaron en abril.`),
+ card('Satisfacción',`<p class="m">${decil(GOOD.EQUIPO)}</p><p class="t" style="margin-top:2cqw">clientes nos califican con 4 o 5 estrellas.</p>${people(GOOD.EQUIPO)}<p class="x">Promedio de ${f2(T.csat)} de 5 · ${fmt(T.five)} cinco estrellas</p>`,`${f1(GOOD.EQUIPO)}% de 2.706 calificaciones en Intercom.`),
+ card('Primera respuesta',`<p class="h">${fmt(T.frt)}′</p><p class="t">minutos hasta la primera respuesta en horario comercial.</p><p class="x">Hora pico: los ${DIA[T.pd]} a las ${T.ph} h</p>`,'Mediana, sin lo que entra del viernes 18 h al lunes 9 h.'),
+ `${sh(55,-18,75)}`+card('Capacitaciones grupales',`<p class="h">+100</p><p class="t">capacitaciones grupales en el año: 2 por semana, todas las semanas.</p><p class="x">Más de 1.500 personas capacitadas</p>`,'2 capacitaciones por semana, con 15 personas de asistencia promedio.'),
+ card('Top 10 de consultas',`<ol class="top">${T.temas.map(([t,n])=>`<li><span>${esc(t)}</span><b>${fmt(n)}</b><i style="width:${n/T.temas[0][1]*100}%"></i></li>`).join('')}</ol>`,'Tema y motivo de cada conversación'),
+ `${sh(50,62,85)}`+card('Clientes más fieles',`<p class="m" style="font-size:9cqw">Los que más charlaron con nosotros</p><ol class="top" style="margin-top:6cqw;gap:4cqw">${FIELES.map(([t,n])=>`<li style="font-size:5cqw"><span>${esc(t)}</span><b style="font-size:5cqw">${n}</b><i style="width:${n/FIELES[0][1]*100}%"></i></li>`).join('')}</ol>`,'Conversaciones que abrió el cliente, sin campañas ni mensajes automáticos.'),
+ card('¿Cuántas veces nos escribieron?',`<p class="m" style="font-size:8.5cqw">9 de cada 10 clientes</p><p class="t" style="margin-top:1.5cqw;font-size:4.8cqw">nos escribieron solo 1 o 2 veces en el año.</p>${waffle()}`,`${fmt(FREQ.reduce((a,x)=>a+x[1],0))} clientes que abrieron al menos una conversación. Cada cuadrito es 1%.`),
+ `${sh(60,-15,70)}`+card('Tiempo de activación',`<p class="h xs">${T.actM[0]} → ${T.actM[10]} días</p><p class="t">De enero a noviembre, activamos en casi la mitad del tiempo.</p>${mbars(T.actM)}`,'Mediana de días entre la venta y el paso a Engagement, por mes. Diciembre no entra porque no cerró.'),
+ card('Activaciones',`<p class="h s">${fmt(act)}</p><p class="t">cuentas terminaron el onboarding y pasaron a Engagement.</p>`,'HubSpot'),
+ `${sh(52,70,72)}`+card('Retención',`<p class="h s">${f1((1-sb/si)*100)}%</p><p class="t">de la cartera se quedó con nosotros cada mes.</p><p class="x">La cartera creció de ${fmt(ALL().reduce((x,g)=>x+g.ini[0],0))} a ${fmt(T.activas)} cuentas</p>`,'Carteras de Engagement, enero a noviembre'),
+ card('Antigüedad de los clientes',`<p class="h xs">${f1(T.vidaEne)} → ${f1(T.vidaDic)}</p><p class="t">meses lleva en promedio un cliente con nosotros: así estábamos en enero y así estamos hoy.</p><p class="x">+${f1(T.vidaDic-T.vidaEne)} meses en el año</p>`,'Antigüedad promedio de las cuentas activas de Engagement, desde el cierre de la venta.'),
+ `${sh(50,62,80)}`+card('Lo que vale',`<p class="h xs">${usd((T.vidaDic-T.vidaEne)*TICKET*T.activas)}</p><p class="t" style="font-size:5cqw">de facturación acumulada en la cartera. Cada cliente lleva ${f1(T.vidaDic-T.vidaEne)} meses más con nosotros que en enero. Esos meses, por un ticket de US$ ${fmt(TICKET)}, por las ${fmt(T.activas)} cuentas activas, dan este valor.</p><p class="x">US$ ${fmt((T.vidaDic-T.vidaEne)*TICKET)} más por cliente</p>`,`Valor estimado. El ticket solo cuenta plan y módulos, sin terminales de Fudo Pagos ni Tu Delivery.`),
+ card('🏆 Los títulos del año',`<ul class="rk">${E.map((e,j)=>`<li class="chip" style="--b:${CHIP[j%CHIP.length][0]};--f:${CHIP[j%CHIP.length][1]};--r:${j%2?1.2:-1.2}deg"><em>${EMO[e.aw[0]]||'⭐'}</em><b>${esc(e.aw[0])}</b><span>${esc(e.n)}</span></li>`).join('')}</ul>`,'Elegí tu nombre arriba para ver tu Wrapped.'),
+ GRACIAS];
+}
+
+function person(e){
+ const c=[
+ `${sh(45,58,100)}<p class="k">${esc(e.t)}</p><div class="g"><p class="m" style="font-size:14cqw">${esc(e.n)}</p><p class="t">Tu 2026 en Customer Success.</p></div><p class="src">Tocá a la derecha para avanzar.</p>`,
+ card('Conversaciones',`<p class="h s">${fmt(e.c)}</p><p class="t">charlas con clientes este año.</p><p class="x">${fmt(e.c/e.m)} por mes, en promedio</p>`,'Intercom. Promedio sobre tus meses con actividad.'),
+ `${sh(-30,-18,80)}`+card('Tiempo con clientes',`<p class="h">${f1(dias(e.c))}</p><p class="t">días completos, de 24 horas seguidas, hablando con clientes.</p>`,`${MIN} minutos de gestión por conversación.`),
+ card('Satisfacción',`<p class="m">${decil(GOOD[e.n])}</p><p class="t" style="margin-top:2cqw">clientes te califican con 4 o 5 estrellas.</p>${people(GOOD[e.n])}<p class="x">Promedio de ${f2(e.csat)} de 5 · ${fmt(e.five)} cinco estrellas</p>`,`${f1(GOOD[e.n])}% de ${fmt(e.rated)} calificaciones${e.rated<30?'. Pocas calificaciones: tomalo con pinzas.':''}`),
+ card('Primera respuesta',`<p class="h">${fmt(e.frt)}′</p><p class="t">minutos hasta tu primera respuesta${e.frt<T.frt?', más rápido que el equipo':''}.</p><p class="x">Tu hora dorada: ${DIA[e.pd]}, ${e.ph} h</p>`,'Mediana, en horario comercial.'),
+ card('Lo que más te preguntaron',`<ol class="big3">${TOP3[e.n].map((t,i)=>`<li><span>#${i+1}</span>${esc(t)}</li>`).join('')}</ol>`,'Tema y motivo de cada conversación'),
+ `${sh(50,62,85)}`+card('Tus clientes más fieles',`<ol class="top" style="margin-top:4cqw;gap:4cqw">${FIEL[e.n].map(([t,n])=>`<li style="font-size:5cqw"><span>${esc(t)}</span><b style="font-size:5cqw">${n}</b><i style="width:${n/FIEL[e.n][0][1]*100}%"></i></li>`).join('')}</ol>`,'Conversaciones que abrió cada cliente en el año.'),
+ card('Récord personal',`<p class="h">${e.rn}</p><p class="t">conversaciones en un solo día, el ${new Date(e.rd+'T12:00').toLocaleDateString('es-AR',{day:'numeric',month:'long'})}.</p>`,''),
+ ];
+ const o=ONB[e.n],g=ENG[e.n];
+ if(o){
+  c.push(`${sh(52,70,72)}`+card('Activaciones',`<p class="h s">${fmt(o.a)}</p><p class="t">cuentas terminaron el onboarding con vos.</p>`,'HubSpot'));
+  const v=o.q.filter(x=>x!=null);
+  if(v.length>1)c.push(card('Tu tiempo de activación',`<p class="h xs">${fmt(v[0])} → ${fmt(v[v.length-1])} días</p><p class="t">${v[v.length-1]<v[0]?'Cerraste el año mucho más rápido de lo que lo empezaste.':'Así fue tu año, mes a mes.'}</p>${mbars(o.q)}`,'Mediana de días entre la venta y el paso a Engagement'));
+  else c.push(card('Tu tiempo de activación',`<p class="h s">${fmt(v[0])} días</p><p class="t">entre la venta y el paso a Engagement, en tu primer trimestre completo.</p>`,'Mediana, T4'));
+ }
+ if(g){const s=engStats(g);
+  c.push(`${sh(55,60,85)}`+card('Tu cartera',`<p class="h s">${f1(s.pct)}%</p><p class="t">de tu cartera se quedó cada mes.</p><p class="x">Tu cartera creció de ${fmt(g.ini[0])} a ${fmt(g.act)} cuentas</p>`,'Enero a noviembre'));
+  c.push(card('Antigüedad de tus clientes',`<p class="h xs">${f1(g.ve)} → ${f1(g.vd)}</p><p class="t">meses lleva en promedio un cliente de tu cartera: en enero y hoy.</p>`,'Desde el cierre de la venta, cuentas activas.'));
+  c.push(`${sh(50,62,80)}`+card('Lo que vale',`<p class="h xs">${usd((g.vd-g.ve)*TICKET*g.act)}</p><p class="t" style="font-size:5cqw">de facturación acumulada en tu cartera. Tus clientes llevan ${f1(g.vd-g.ve)} meses más que en enero. Esos meses, por un ticket de US$ ${fmt(TICKET)}, por tus ${fmt(g.act)} cuentas activas, dan este valor.</p><p class="x">US$ ${fmt((g.vd-g.ve)*TICKET)} más por cliente</p>`,`Valor estimado. El ticket solo cuenta plan y módulos, sin terminales de Fudo Pagos ni Tu Delivery.`));
+ }
+ c.push(`${sh(40,55,100)}<p class="k">Tu título 2026</p><div class="g"><p class="m" style="font-size:15cqw">${esc(e.aw[0])}</p><p class="t">${esc(e.aw[1](e))}</p></div>`);
+ c.push(GRACIAS);
+ return c;
+}
+
+const who=document.getElementById('who'),barsEl=document.getElementById('bars'),story=document.getElementById('story'),cardEl=document.getElementById('card');
+who.innerHTML='<option value="g">Wrapped general de CS</option>'+E.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(e=>`<option value="${esc(e.n)}">${esc(e.n)}</option>`).join('');
+let S=[],i=0,pal=0;
+function load(v){S=v==='g'?general():person(E.find(e=>e.n===v));pal=v==='g'?0:(E.findIndex(e=>e.n===v)+1)%PAL.length;i=0;barsEl.innerHTML=S.map(()=>'<i><b></b></i>').join('');show();}
+function show(){const p=PAL[(pal+i)%PAL.length];cardEl.style.setProperty('--c-bg',p[0]);cardEl.style.setProperty('--c-ink',p[1]);cardEl.style.setProperty('--c-acc',p[2]);
+ story.innerHTML=`<div class="st">${S[i]}</div>`;[...barsEl.children].forEach((b,j)=>b.className=j<=i?'done':'');}
+const go=d=>{const n=i+d;if(n<0||n>=S.length)return;i=n;show();};
+document.getElementById('tl').addEventListener('click',()=>go(-1));
+document.getElementById('tr').addEventListener('click',()=>go(1));
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.target===who)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+who.addEventListener('change',()=>load(who.value));
+load('g');
+}
+</script>
+</body>
+</html>
