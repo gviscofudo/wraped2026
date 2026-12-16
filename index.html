@@ -78,6 +78,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;padd
 .rk li.chip em{grid-row:1/3;font:normal 8cqw/1 sans-serif;text-align:center}
 .rk li.chip b{font-size:5.4cqw}
 .rk li.chip span{font-size:3.8cqw;opacity:.9}
+.teatro{width:100%;height:auto;margin-top:4cqw;display:block}
 .waf{display:grid;grid-template-columns:repeat(10,1fr);gap:1cqw;margin-top:4cqw;width:58cqw}
 .waf i{aspect-ratio:1;border-radius:1.2cqw;background:var(--q)}
 .leg{list-style:none;margin:3cqw 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2cqw 3cqw}
@@ -193,6 +194,11 @@ const AW={
 const E=R.map(([n,t,c,m,csat,rated,five,frt,ph,pd,rd,rn,cli,clin])=>({n,t,c,m,csat,rated,five,frt,ph,pd,rd,rn,cli,clin,aw:AW[n]}));
 const sh=(x,y,s)=>`<i class="shape" style="left:${x}%;top:${y}%;width:${s}cqw;height:${s}cqw"></i>`;
 const ML='EFMAMJJASON';
+// teatro vectorial: escenario con telón y pantalla, y filas de clientes mirando
+const teatro=()=>{let rows='';const R=[[12,122,7.5],[11,144,9],[10,168,10.5]];
+ R.forEach(([n,y,sz],ri)=>{const w=300/n;for(let k=0;k<n;k++){const x=w*k+w/2+(ri%2?w/4:-w/4),yy=y-Math.pow(k-(n-1)/2,2)*0.35;
+  rows+=`<g transform="translate(${x.toFixed(1)} ${yy.toFixed(1)})"><circle r="${(sz*.42).toFixed(1)}" cy="${(-sz*.9).toFixed(1)}"/><path d="M${-sz*.85} ${sz*.6}a${sz*.85} ${sz*.85} 0 0 1 ${sz*1.7} 0z"/></g>`;}});
+ return `<svg class="teatro" viewBox="0 0 300 180" aria-label="Un Teatro Vorterix lleno de clientes mirando una capacitación"><g fill="var(--c-acc)"><path d="M0 0h300v14H0z"/><path d="M0 0h48c-6 30-10 60-30 96H0z"/><path d="M300 0h-48c6 30 10 60 30 96h18z"/></g><path d="M56 22h188v62H56z" fill="none" stroke="var(--c-ink)" stroke-width="3" rx="4"/><path d="M70 70l22-20 16 12 22-24 20 16 18-10 18 26z" fill="var(--c-ink)" opacity=".85"/><circle cx="214" cy="38" r="7" fill="var(--c-acc)"/><path d="M40 92h220v6H40z" fill="var(--c-ink)"/><g fill="var(--c-ink)">${rows}</g></svg>`;};
 const mbars=q=>{const st=q.findIndex(x=>x!=null),qq=q.slice(st),v=qq.filter(x=>x!=null),mx=Math.max(...v),last=qq.length-1,sm=qq.length>6;return `<div class="cols" style="gap:${sm?1.2:2.2}cqw">${qq.map((x,i)=>`<div>${x==null?'':`<b style="font-size:${sm?3.3:4.6}cqw">${fmt(x)}</b><i class="${i===last?'hi':''}" style="height:${x/mx*100}%"></i>`}<span>${ML[st+i]}</span></div>`).join('')}</div>`;};
 const CHIP=[['#ff3d7f','#14080d'],['#2b3cff','#f5f3ee'],['#ffd23f','#151208'],['#ff8a00','#160c02'],['#c8f550','#10140a'],['#b9a8ff','#120f1c'],['#f5f3ee','#121212']];
 const EMO={"Máquina de conversaciones":'💬',"Escudo de la cartera":'🛡️',"Agente doble":'🕵️',"Fábrica de activaciones":'🏭',"Líder en paciencia":'🧘',"Revelación del año":'🌟',"Le ganó al reloj":'⏱️'};
@@ -212,7 +218,7 @@ function general(){
  card('Mes a mes',`<p class="m">${cap(MES[bm])}, el mes más intenso</p><div class="cols">${ms.map(([m,v])=>`<div><i class="${m===bm?'hi':''}" style="height:${v/mx*100}%"></i><span>${MES[m][0].toUpperCase()}</span></div>`).join('')}</div>`,`${fmt(mx)} conversaciones en ${MES[bm]}. Las bandejas arrancaron en abril.`),
  card('Satisfacción',`<p class="m">${decil(GOOD.EQUIPO)}</p><p class="t" style="margin-top:2cqw">clientes nos califican con 4 o 5 estrellas.</p>${people(GOOD.EQUIPO)}<p class="x">Promedio de ${f2(T.csat)} de 5 · ${fmt(T.five)} cinco estrellas</p>`,`${f1(GOOD.EQUIPO)}% de 2.706 calificaciones en Intercom.`),
  card('Primera respuesta',`<p class="h">${fmt(T.frt)}′</p><p class="t">minutos hasta la primera respuesta en horario comercial.</p><p class="x">Hora pico: los ${DIA[T.pd]} a las ${T.ph} h</p>`,'Mediana, sin lo que entra del viernes 18 h al lunes 9 h.'),
- `${sh(55,-18,75)}`+card('Capacitaciones grupales',`<p class="h">+100</p><p class="t">capacitaciones grupales en el año: 2 por semana, todas las semanas.</p><p class="x">Más de 1.500 personas capacitadas</p>`,'2 capacitaciones por semana, con 15 personas de asistencia promedio.'),
+ `${sh(55,-18,75)}`+card('Capacitaciones grupales',`<p class="h">+100</p><p class="t">capacitaciones grupales en el año: 2 por semana, todas las semanas.</p>${teatro()}<p class="x" style="margin-top:4cqw">Más de 1.500 personas capacitadas: ¡más que un Teatro Vorterix lleno!</p>`,'2 capacitaciones por semana, con 15 personas de asistencia promedio. El Vorterix tiene lugar para unas 1.500 personas.'),
  card('Top 10 de consultas',`<ol class="top">${T.temas.map(([t,n])=>`<li><span>${esc(t)}</span><b>${fmt(n)}</b><i style="width:${n/T.temas[0][1]*100}%"></i></li>`).join('')}</ol>`,'Tema y motivo de cada conversación'),
  `${sh(50,62,85)}`+card('Clientes más fieles',`<p class="m" style="font-size:9cqw">Los que más charlaron con nosotros</p><ol class="top" style="margin-top:6cqw;gap:4cqw">${FIELES.map(([t,n])=>`<li style="font-size:5cqw"><span>${esc(t)}</span><b style="font-size:5cqw">${n}</b><i style="width:${n/FIELES[0][1]*100}%"></i></li>`).join('')}</ol>`,'Conversaciones que abrió el cliente, sin campañas ni mensajes automáticos.'),
  card('¿Cuántas veces nos escribieron?',`<p class="m" style="font-size:8.5cqw">9 de cada 10 clientes</p><p class="t" style="margin-top:1.5cqw;font-size:4.8cqw">nos escribieron solo 1 o 2 veces en el año.</p>${waffle()}`,`${fmt(FREQ.reduce((a,x)=>a+x[1],0))} clientes que abrieron al menos una conversación. Cada cuadrito es 1%.`),
